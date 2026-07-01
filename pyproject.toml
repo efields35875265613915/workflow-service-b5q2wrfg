@@ -1,0 +1,31 @@
+[project]
+name = "workflow-service"
+version = "0.1.0"
+description = "API service prototype for projects, tasks, and activity feeds."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -v"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.coverage.run]
+source = ["workflow_service"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
